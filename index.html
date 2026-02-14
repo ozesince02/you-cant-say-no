@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will you be my valentine?</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="no-hover-gifs" id="noHoverGifs" aria-hidden="true"></div>
+  <div class="share-bar">
+    <button type="button" class="copy-link-btn" id="copyLinkBtn" aria-label="Copy link">Copy link</button>
+    <span class="copy-feedback" id="copyFeedback" aria-live="polite">Link copied!</span>
+  </div>
+
+  <main class="card" id="mainCard">
+    <h1 class="question">Will you be my valentine?</h1>
+    <div class="buttons-wrapper">
+      <button type="button" class="btn btn-yes" id="yesBtn">Yes</button>
+      <div class="no-button-container" id="noButtonContainer">
+        <button type="button" class="btn btn-no" id="noBtn">No</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="celebration-overlay" id="celebrationOverlay" aria-hidden="true" hidden>
+    <div class="party-lights">
+      <div class="light light-1"></div>
+      <div class="light light-2"></div>
+      <div class="light light-3"></div>
+    </div>
+    <p class="thank-you-message" id="thankYouMessage">Yay! Happy Valentine's Day!</p>
+    <div class="gifs-container" id="gifsContainer"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
