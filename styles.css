@@ -98,7 +98,7 @@ body {
 
 .no-hover-gifs .gif-item {
   position: absolute;
-  width: clamp(80px, 16vw, 140px);
+  width: clamp(80px, 25vw, 200px);
   height: auto;
   object-fit: contain;
   transform: translate(-50%, -50%);
