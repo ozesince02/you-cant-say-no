@@ -11,6 +11,11 @@
   var noHoverGifs = document.getElementById("noHoverGifs");
   var copyLinkBtn = document.getElementById("copyLinkBtn");
   var copyFeedback = document.getElementById("copyFeedback");
+  var resetBtn = document.getElementById("resetBtn");
+
+  var isCelebrationActive = false;
+  var noButtonScale = 1;
+  var yesButtonScale = 1;
 
   // Single GIF added around the card each time the user hovers the "No" button. Replace with your URL.
   var NO_HOVER_GIF_URL = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWdrbHBkNXVzMWY0MWNqazVmYXFhNTBocm1qMW4zbWlhaDlueTJvdCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/901mxGLGQN2PyCQpoc/giphy.gif";
@@ -81,7 +86,7 @@
   }
 
   function addNoHoverGif() {
-    if (!noHoverGifs) return;
+    if (!noHoverGifs || isCelebrationActive) return;
     var img = document.createElement("img");
     img.src = NO_HOVER_GIF_URL;
     img.alt = "";
@@ -93,11 +98,32 @@
   }
 
   noBtn.addEventListener("mouseenter", function () {
+    if (isCelebrationActive) return;
     addNoHoverGif();
     moveNoButton();
+
+    noButtonScale *= 0.9;
+    yesButtonScale += 0.1;
+    noBtn.style.transform += " scale(" + noButtonScale + ")";
+    
+    var yesBtnStyle = window.getComputedStyle(yesBtn);
+    var yesBtnFontSize = parseFloat(yesBtnStyle.fontSize);
+    var yesBtnPaddingLeft = parseFloat(yesBtnStyle.paddingLeft);
+
+    var cardRect = mainCard.getBoundingClientRect();
+    var buttonsWrapperRect = document.querySelector('.buttons-wrapper').getBoundingClientRect();
+    var noBtnRect = noBtn.getBoundingClientRect();
+    
+    var maxYesWidth = buttonsWrapperRect.width - noBtnRect.width - 30; 
+    var currentYesWidth = yesBtn.getBoundingClientRect().width;
+
+    if (currentYesWidth < maxYesWidth) {
+        yesBtn.style.transform = "scale(" + yesButtonScale + ")";
+    }
   });
 
   noBtn.addEventListener("mousemove", function (e) {
+    if (isCelebrationActive) return;
     var rect = noBtn.getBoundingClientRect();
     var cx = rect.left + rect.width / 2;
     var cy = rect.top + rect.height / 2;
@@ -135,6 +161,7 @@
   }
 
   yesBtn.addEventListener("click", function () {
+    isCelebrationActive = true;
     noHoverGifs.innerHTML = "";
     noBtn.disabled = true;
     mainCard.classList.add("hidden");
@@ -158,6 +185,11 @@
     } else {
       fallbackCopy(url);
     }
+  });
+
+  // --- Reset button ---
+  resetBtn.addEventListener("click", function () {
+    window.location.reload();
   });
 
   function fallbackCopy(text) {
